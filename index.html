@@ -10,5 +10,13 @@
     Lokasi: <input type="text" id="inputLokasi" placeholder="Masukkan nama kota">
     <button id="btnGet">Get</button>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" crossorigin="anonymous"></script>
+    <script>
+        const btn = document.getElementById("btnGet");
+        btn.addEventListener("click", function() {
+            const lokasiInput = document.getElementById("inputLokasi").value.trim();
+            const urlapi = `https://api.weatherapi.com/v1/current.json?key=e3b62b532641444793d20609250710&q=${lokasiInput}&aqi=no`;
+            $.ajax({ url: urlapi, method: "GET", success: function(data){ console.log(data); } });
+        });
+    </script>
 </body>
 </html>
