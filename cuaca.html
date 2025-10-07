@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" 
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    CUACA :
+    <br>
+    Lokasi: <input type="text" id="inputLokasi" placeholder="Masukkan nama kota">
+    <button id="btnGet">Get</button>
+    <p id="lokasi"></p> 
+    <hr>
+    <div id="tampilan"></div>
+
+    <script>
+        const v = document.getElementById("tampilan");
+        const l = document.getElementById("lokasi");
+        const btn = document.getElementById("btnGet");
+
+        btn.addEventListener("click", function() {
+            const lokasiInput = document.getElementById("inputLokasi").value.trim();
+            if (!lokasiInput) {
+                alert("Masukkan nama lokasi terlebih dahulu!");
+                return;
+            }
+
+            const urlapi = `https://api.weatherapi.com/v1/current.json?key=e3b62b532641444793d20609250710&q=${lokasiInput}&aqi=no`;
+
+            $.ajax({
+                url: urlapi,
+                method : "GET",
+                success : function(data){
+                    console.log(data);
+
+                    let lokasi = data.location.name;
+                    let negara = data.location.country;
+                    let provinsi = data.location.region;
+                    let lon = data.location.lon;
+                    let lat = data.location.lat;
+
+                    let suhu = data.current.temp_c;
+                    let kelembapan = data.current.humidity;
+                    let kondisi = data.current.condition.text;
+
+                    l.innerHTML = `Lokasi: ${lokasi}`;
+                    v.innerHTML = `
+                        <b>Cuaca</b><br>
+                        Kondisi: ${kondisi}<br>
+                        Suhu = ${suhu} °C<br>
+                        Kelembapan = ${kelembapan}%<br><br>
+
+                        <b>Lokasi</b><br>
+                        Negara : ${negara}<br>
+                        Provinsi : ${provinsi}<br>
+                        Kecamatan : ${lokasi}<br>
+                        Longitude : ${lon}<br>
+                        Latitude : ${lat}
+                    `;
+                },
+                error: function(error){
+                    console.log(error);
+                    alert("Lokasi tidak ditemukan atau terjadi kesalahan.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
