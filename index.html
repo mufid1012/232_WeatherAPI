@@ -16,6 +16,7 @@
             const lokasiInput = document.getElementById("inputLokasi").value.trim();
             const urlapi = `https://api.weatherapi.com/v1/current.json?key=e3b62b532641444793d20609250710&q=${lokasiInput}&aqi=no`;
             $.ajax({ url: urlapi, method: "GET", success: function(data){ console.log(data); } });
+                    document.body.innerHTML += `<p>Lokasi: ${data.location.name}, Suhu: ${data.current.temp_c} °C</p>`;
         });
     </script>
 </body>
